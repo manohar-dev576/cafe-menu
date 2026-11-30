@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Table Reservation</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <header>
+        <h1>Sunshine Cafe</h1>
+
+        <nav>
+            <a href="index.html">Back to Home</a>
+        </nav>
+    </header>
+
+    <main class="reservation-card">
+
+        <h2>Reserve a Table</h2>
+        <div class="booking-rules">
+            <h3>Booking Rules</h3>
+            <p>Opening hours: 9:00 AM to 9:00 PM.</p>
+            <p>Book today or up to 365 days ahead.</p>
+            <p>For today, choose a time that has not passed.</p>
+        </div>
+
+        <form id="reservationForm">
+
+            <!-- Full Name -->
+            <label for="fullName">Full Name</label>
+
+            <input
+                type="text"
+                id="fullName"
+                name="fullName"
+                placeholder="Enter your full name"
+                required
+            >
+
+            <!-- Email -->
+            <label for="email">Email Address</label>
+
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Enter your email"
+                required
+            >
+
+            <!-- Date and Time -->
+            <div class="date-time">
+
+                <div>
+                    <label for="date">Reservation Date</label>
+
+                    <input
+                        type="date"
+                        id="date"
+                        name="date"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <label for="time">Reservation Time</label>
+
+                    <input
+                        type="time"
+                        id="time"
+                        name="time"
+                        aria-describedby="timeError"
+                        required
+                    >
+                    <p id="timeError" class="error-message" role="alert" hidden></p>
+                </div>
+
+            </div>
+
+            <!-- Guest Dropdown -->
+            <label for="guests">Number of Guests</label>
+
+            <select id="guests" name="guests" required>
+                <option value="1">1 Guest</option>
+                <option value="2">2 Guests</option>
+                <option value="3">3 Guests</option>
+                <option value="4">4 Guests</option>
+                <option value="5">5 Guests</option>
+                <option value="6">6 Guests</option>
+            </select>
+
+            <!-- Guest Counter -->
+            <div class="guest-counter">
+
+                <button
+                    type="button"
+                    id="minusBtn"
+                    aria-label="Decrease guests"
+                    disabled
+                >−</button>
+
+                <span id="guestCount" aria-live="polite">1</span>
+
+                <button
+                    type="button"
+                    id="plusBtn"
+                    aria-label="Increase guests"
+                >+</button>
+
+            </div>
+
+            <!-- Special Requests -->
+            <label for="requests">Special Requests (Optional)</label>
+
+            <textarea
+                id="requests"
+                name="requests"
+                rows="4"
+                placeholder="Enter any special requests"
+            ></textarea>
+
+            <!-- Submit Button -->
+            <button type="submit" class="btn submit-btn">
+                Reserve Table
+            </button>
+
+        </form>
+
+        <!-- Live Reservation Summary -->
+        <section class="summary-card" aria-live="polite">
+
+            <h2>Reservation Summary</h2>
+
+            <div class="summary-row">
+                <strong>Name:</strong>
+                <span id="summaryName">Not entered</span>
+            </div>
+
+            <div class="summary-row">
+                <strong>Date:</strong>
+                <span id="summaryDate">Not entered</span>
+            </div>
+
+            <div class="summary-row">
+                <strong>Time:</strong>
+                <span id="summaryTime">Not entered</span>
+            </div>
+
+            <div class="summary-row">
+                <strong>Guests:</strong>
+                <span id="summaryGuests">1 guest</span>
+            </div>
+
+</section>
+
+<!-- Reservation Confirmation -->
+
+<section id="confirmationCard"
+         class="confirmation-card" hidden>
+
+    <h2>Reservation Confirmed!</h2>
+
+    <p id="confirmationMessage"
+       role="status"></p>
+
+    <button type="button"
+            id="anotherReservation"
+            class="btn">
+
+        Make Another Reservation
+
+    </button>
+
+</section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Sunshine Cafe. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
